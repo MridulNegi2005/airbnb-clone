@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const development = process.env.NODE_ENV !== "production";
 
 const config: NextConfig = {
+  experimental: { cssChunking: { type: "graph", requestCost: 5000 } },
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {

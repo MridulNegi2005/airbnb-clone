@@ -37,7 +37,6 @@ class ListingCard(ORMModel):
     property_type: PropertyType
     room_type: RoomType
     price_per_night: int
-    # Public coordinates are shifted a few hundred metres; the exact spot is shared after booking.
     latitude: float = Field(validation_alias="approx_latitude")
     longitude: float = Field(validation_alias="approx_longitude")
     image_urls: list[str]

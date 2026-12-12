@@ -6,7 +6,8 @@ const optimizedHosts = new Set(["images.unsplash.com", "i.pravatar.cc", "lh3.goo
 function unsplashLoader({src,width,quality}:ImageLoaderProps) {
   const image=new URL(src);
   image.searchParams.set("w",String(width));
-  image.searchParams.set("q",String(quality??75));
+  // Quality 60 keeps photos visually the same at card and gallery sizes, with far fewer bytes than the default 75.
+  image.searchParams.set("q",String(Math.min(quality??60,60)));
   image.searchParams.set("auto","format");
   return image.toString();
 }
